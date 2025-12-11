@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Secure Home</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:40px; background:#111; color:#eee; }
+    .card { background:#1b1b1b; padding:20px; border-radius:8px; max-width:720px; }
+    .note { color:#0f0; font-weight:600; }
+  </style>
+  <script>
+    // Simulated secure session check
+    const isAuthenticated = sessionStorage.getItem("auth");
+
+    if (!isAuthenticated) {
+      alert("Access denied. You must log in.");
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+<body>
+  <div class="card">
+    <h1>Secure Home Page</h1>
+    <p>This page now checks for a valid session before allowing access.</p>
+
+    <p class="note">
+      Fix applied: client-side session validation (simulated).
+    </p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Home — Broken Auth Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:40px; background:#111; color:#eee; }
+    .card { background:#1b1b1b; padding:20px; border-radius:8px; max-width:720px; }
+    .note { color:#f3c; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Welcome to the protected area</h1>
+    <p id="welcomeText">You are viewing the home page that should be protected.</p>
+
+    <p class="note">
+      Vulnerability: this page is accessible directly (no session check implemented).
+    </p>
+  </div>
+</body>
+</html>

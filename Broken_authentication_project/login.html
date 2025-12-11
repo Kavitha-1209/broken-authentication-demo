@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Login — Broken Auth Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background:#111; color:#eee; }
+    .card { background:#1b1b1b; padding:20px; border-radius:8px; max-width:360px; }
+    input { width:100%; padding:8px; margin:8px 0; border-radius:4px; border:1px solid #333; background:#0f0f0f; color:#eee; }
+    button { padding:10px 14px; border-radius:6px; border:none; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Sign in</h2>
+    <!-- INTENTIONALLY VULNERABLE: form goes straight to home.html with method GET -->
+    <form action="home.html" method="GET" id="loginForm">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="user@example.com" required>
+      <label>Password</label>
+      <input type="password" name="password" placeholder="password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <p style="font-size:12px; color:#888; margin-top:12px;">
+      Demo note: this form does not validate credentials on server — intentionally insecure.
+    </p>
+  </div>
+</body>
+</html>

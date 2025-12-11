@@ -1,0 +1,37 @@
+Broken Authentication: Direct Access Vulnerability
+
+Description:
+This project demonstrates a broken authentication vulnerability where a protected page (home.html) can be accessed directly without any login or session validation.
+
+Cause of Vulnerability:
+There is no server-side authentication or session handling. The login form simply redirects to home.html using a GET request, and home.html does not verify whether the user is authenticated.
+
+Impact:
+Any user can bypass the login page by directly entering the URL of the protected page. This allows unauthorized access to sensitive content or user-specific pages.
+
+Proof:
+The screenshot file direct-access-proof.png shows that home.html opens directly in the browser without logging in.
+
+Fix (Mitigation):
+Implement proper server-side authentication. Every protected page must verify:
+
+Whether a valid session exists
+
+Whether the user is authorized to view the page
+Without this, the system remains vulnerable.
+
+Conclusion
+
+This project demonstrates how weak or missing authentication controls allow users to bypass login pages and directly access protected resources. The vulnerability occurs because authentication is performed only on the client side, and no server-side session validation exists. This type of flaw is common in poorly implemented web applications and can lead to exposure of sensitive information.
+The demonstration proves that relying on front-end checks alone is insufficient for security. Proper authentication, authorization, and session management must always be enforced on the backend to prevent such attacks.
+
+Mitigation Implementation
+
+A secured version of the protected page is included as home_secure.html.
+This version simulates a session-based access control by checking for an authentication flag before rendering the page. If the user is not authenticated, they are redirected back to the login page.
+
+While this is a simplified front-end demonstration, it illustrates the correct security principle:
+all protected resources must enforce authentication and authorization checks before allowing access.
+
+Proof of Mitigation:  
+The file `secure-page-blocked.png` (inside the screenshots folder) shows the blocked attempt when `home_secure.html` is opened directly. This screenshot demonstrates that the secure version prevents direct access and redirects unauthenticated users back to the login page.
